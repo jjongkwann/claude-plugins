@@ -49,6 +49,9 @@ assert "router touches marker" "[ -f '$MARKER' ]"
 for section in "WIDTH TALLY" "2. SCOUT" "PRODUCTION-RUNNABLE" "4. STRUCTURE" "5. EXECUTE" "6. STYLE"; do
   if has "$rout" "$section"; then ok "router section present: $section"; else bad "router section present: $section"; fi
 done
+# Drift canary: blueprint's re-decision rule (SKILL.md "Count the units") must
+# survive in the merged text — it was lost once in v0.3.0.
+if has "$rout" "re-make the solo/fan-out decision"; then ok "router keeps blueprint re-decision rule"; else bad "router keeps blueprint re-decision rule"; fi
 assert "router smaller than standalone sum ($total_after < $total_before)" "[ $total_after -lt $total_before ]"
 
 # --- stand-down: fresh marker silences every standalone hook ------------------
